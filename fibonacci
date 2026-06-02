@@ -1,0 +1,19 @@
+# Gerando os primeiros 20 termos da sequência de Fibonacci
+
+# Declarando variáveis
+N = 20
+x = [0] * (N + 1)
+
+# Início da sequência de Fibonacci
+x[0] = 0
+x[1] = 1
+for i in range(2, N + 1):
+    x[i] = x[i - 1] + x[i - 2]
+
+# Criando arquivo
+with open("sequencia_fibonacci.dat", "w") as arquivo:
+    for i in range(1, N + 1):
+        arquivo.write(f"{x[i]}\n")
+
+print("Arquivo 'sequencia_fibonacci.dat' gerado com sucesso!")
+print("Primeiros 20 termos:", x[1:N + 1])
